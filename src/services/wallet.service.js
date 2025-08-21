@@ -1,19 +1,27 @@
 const Wallet = require("../models/wallet.model");
+const userRepository = require("../repository/user.repository");
+const walletRepository = require("../repository/wallet.repository");
+const {AppError} = require("../utils/AppError")
 
-async function getUserWallet(userId) {
-  const wallet = await Wallet.findOne({ userId });
+class WalletService {
 
-  if (!wallet) {
-    throw new Error("Wallet not found");
+  async createNewUserWallet({userId}){
+    const existingUser = await userRepository.findUserById(userId);
+    if(!existingUser){
+      throw new AppError("User does not exist", 404);
+    }
+
+    const existingUserWallet = await walletRepository.findWalletByUserId(userId);
+    if(existingUserWallet){
+      throw new AppError("User already has a wallet");
+    }
+
+    const wallet = await walletRepository.createWallet(userId);
+    wallet.accountNumber = existingUser.phoneNumber.slice(1);
+    await wallet.save();
+
+    return wallet;
   }
-
-  const balance = parseFloat(wallet.balance.toString());
-
-  return {
-    id: wallet._id,
-    accountNumber: wallet.accountNumber,
-    balance,
-  };
 }
 
-module.exports = { getUserWallet };
+module.exports = new WalletService();

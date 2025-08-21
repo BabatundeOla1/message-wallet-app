@@ -17,6 +17,10 @@ const walletSchema = new mongoose.Schema(
       ref: 'User',
       required: true,
       unique: true // One wallet per user
+    },
+    currency: {
+      type: String,
+      default: "NGN"
     }
   },
   { timestamps: true }

@@ -1,7 +1,7 @@
 const AppError = require("../utils/AppError");
 const userRepository = require('../repository/user.repository');
 const User = require('../models/user.model');
-const Wallet = require('../models/wallet.model');
+const WalletService = require("../services/wallet.service")
 const jwt = require('../utils/jwt');
 const bcrypt = require("bcryptjs");
 
@@ -29,12 +29,7 @@ async function registerUser(data){
       image: data.image || ''
     });
 
-    const accountNumber = data.phoneNumber.slice(1);
-
-    const newUserWallet = await Wallet.create({
-      userId: newUser._id,
-      accountNumber: accountNumber,
-    });
+    const newUserWallet = await WalletService.createNewUserWallet({userId: newUser._id});
 
     newUser.wallet = newUserWallet._id;
     await newUser.save();
@@ -48,6 +43,7 @@ async function registerUser(data){
   }
   catch(err){
     console.log("Error in Registring User: " , err.message);
+    throw err;
   }
 }
 
