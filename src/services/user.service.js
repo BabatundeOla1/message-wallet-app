@@ -49,6 +49,9 @@ async function registerUser(data){
 
 
 async function loginUser(data){
+
+  const { phoneNumber, password } = data;
+
   try{
     const user = await userRepository.findUserByPhoneNumber(data.phoneNumber);
     if(!user){
