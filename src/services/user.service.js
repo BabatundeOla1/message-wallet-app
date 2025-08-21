@@ -72,6 +72,7 @@ async function loginUser(data){
   }
   catch(err){
     console.log("Error in Login User: " , err.message);
+    throw err;
   }
 }
 module.exports = {registerUser, loginUser};

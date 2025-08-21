@@ -3,7 +3,7 @@ const app = require("../src/app");
 
 describe("User Resgistration and Login API", () => {
   it("should register a new user", async () => {
-    const res = await request(app)
+    const response = await request(app)
       .post("/api/auth/register")
       .send({
         userName: "babatunde",
@@ -11,10 +11,10 @@ describe("User Resgistration and Login API", () => {
         password: "mypassword"
       });
 
-    expect([201, 200]).toContain(res.statusCode); 
-    expect(res.body.user).toHaveProperty("userName", "babatunde");
-    expect(res.body.user).toHaveProperty("wallet");
-    expect(res.body.user.wallet).toHaveProperty("accountNumber");
+    expect([201, 200]).toContain(response.statusCode); 
+    expect(response.body.user).toHaveProperty("userName", "babatunde");
+    expect(response.body.user).toHaveProperty("wallet");
+    expect(response.body.user.wallet).toHaveProperty("accountNumber");
   });
 
   it("Create new user, and should fail when new user try to login with wrong password", async () => {
@@ -26,14 +26,33 @@ describe("User Resgistration and Login API", () => {
       password: "mypassword"
     });
     
-    const res = await request(app)
+    //login new User with wrong password
+    const response = await request(app)
       .post("/api/auth/login")
       .send({
         phoneNumber: "08012345678",
         password: "wrongpass"
       });
 
-    expect(res.statusCode).toBe(401);
-    expect(res.body.error).toBe("Invalid phone number or password");
+    expect(response.statusCode).toBe(401);
+    expect(response.body.error).toBe("Invalid phone number or password");
+  });
+
+  it("Create new user, and user should be able to login", async () => {
+    await request(app).post("/api/auth/register")
+    .send({
+      userName: "babatunde",
+      phoneNumber: "08012345678",
+      password: "mypassword"
+    });
+
+    const response = await request(app)
+    .post("/api/auth/login")
+    .send({
+      phoneNumber: "08012345678",
+      password: "mypassword"
+    });
+
+    expect(response.statusCode).toBe(200);    
   });
 });

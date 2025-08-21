@@ -12,16 +12,16 @@ const registerUserController = async (req, res, next) => {
   }
 }
 
-const loginUserController = async (req, res, next) => {
-  try{
+const loginUserController = async (req, res) => {
+  try {
     const loginUser = await userService.loginUser(req.body);
-    res.status(201).json(loginUser);
+    return res.status(200).json(loginUser);
+  } 
+  catch (err) {
+    console.error("Error in login: ", err.message);
+    return res.status(401).json({ error: "Invalid phone number or password" });
   }
-  catch(err){
-    console.error("Error in login: ", err.messdage);
-    // res.status(400).json({error: err.message});
-    next(err);
-  }
-}
+};
+
 
 module.exports ={registerUserController, loginUserController}
