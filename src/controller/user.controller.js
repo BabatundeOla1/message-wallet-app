@@ -1,6 +1,6 @@
 const userService = require('../services/user.service');
 
-const registerUserController = async (req, res) => {
+const registerUserController = async (req, res, next) => {
   try {
     const newUser = await userService.registerUser(req.body);
     res.status(201).json(newUser);
@@ -12,7 +12,7 @@ const registerUserController = async (req, res) => {
   }
 }
 
-const loginUserController = async (req, res) => {
+const loginUserController = async (req, res, next) => {
   try{
     const loginUser = await userService.loginUser(req.body);
     res.status(201).json(loginUser);

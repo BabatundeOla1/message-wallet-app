@@ -29,7 +29,7 @@ async function registerUser(data){
       image: data.image || ''
     });
 
-    const newUserWallet = await WalletService.createNewUserWallet({userId: newUser._id});
+    const newUserWallet = await WalletService.createNewUserWallet(newUser._id);
 
     newUser.wallet = newUserWallet._id;
     await newUser.save();

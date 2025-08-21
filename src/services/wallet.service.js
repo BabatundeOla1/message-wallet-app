@@ -5,7 +5,7 @@ const {AppError} = require("../utils/AppError")
 
 class WalletService {
 
-  async createNewUserWallet({userId}){
+  async createNewUserWallet(userId){
     const existingUser = await userRepository.findUserById(userId);
     if(!existingUser){
       throw new AppError("User does not exist", 404);
@@ -16,8 +16,10 @@ class WalletService {
       throw new AppError("User already has a wallet");
     }
 
-    const wallet = await walletRepository.createWallet(userId);
-    wallet.accountNumber = existingUser.phoneNumber.slice(1);
+    const accountNumber = existingUser.phoneNumber.slice(1);
+
+
+    const wallet = await walletRepository.createWallet(userId, accountNumber);
     await wallet.save();
 
     return wallet;

@@ -1,8 +1,12 @@
-const Wallet = require("../models/Wallet");
+const Wallet = require("../models/wallet.model");
 
 class WalletRepository {
-  async createWallet(userId) {
-    return await Wallet.create({ userId, balance: 0});
+   async createWallet(userId, accountNumber) {
+    return await Wallet.create({
+      user: userId,
+      accountNumber,
+      balance: 0
+    });
   }
 
   // async findByUserId(userId) {
